@@ -63,6 +63,10 @@ export default async function RootLayout({ children, params }) {
             <Footer />
           </SeasonalProvider>
         </NextIntlClientProvider>
+        <script
+          src="https://chat.socialintents.com/api/chat/socialintents.1.5.js#2c9fa899a271269b01a28208e5742239"
+          async="async"
+        ></script>
       </body>
     </html>
   );

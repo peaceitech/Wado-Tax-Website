@@ -3,6 +3,7 @@ import { useCopy } from "@/i18n/copy";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 import NavMark from "./NavMark";
 import { DROPDOWN_LINKS } from "./nav-items";
 import styles from "./SiteHeader.module.css";
@@ -87,15 +88,15 @@ export default function ServicesMenu({ item }) {
       <div id={panelId} data-open={open} inert={!open} className={styles.panel}>
         <ul>
           <li>
-            <a href={item.href} className={styles.panelAll} onClick={() => setOpen(false)}>
+            <Link href={item.href} className={styles.panelAll} onClick={() => setOpen(false)}>
               {copy("All services")}
-            </a>
+            </Link>
           </li>
           {copy(DROPDOWN_LINKS).map((link) => (
             <li key={link.href}>
-              <a href={link.href} className={styles.panelLink} onClick={() => setOpen(false)}>
+              <Link href={link.href} className={styles.panelLink} onClick={() => setOpen(false)}>
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

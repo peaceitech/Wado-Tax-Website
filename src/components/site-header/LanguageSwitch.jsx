@@ -1,12 +1,13 @@
 "use client";
 import { Globe } from "lucide-react";
+import Link from "next/link";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { localPath, languages } from "@/i18n/routes";
 import styles from "./SiteHeader.module.css";
 export function LanguageLink({ target, href, onClick, ...props }) {
   return (
-    <a
+    <Link
       {...props}
       href={href}
       lang={target + "-CA"}

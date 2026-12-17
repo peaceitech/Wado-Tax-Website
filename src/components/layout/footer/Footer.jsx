@@ -1,6 +1,7 @@
 import { Decor, DecorationPreference } from "@/components/seasonal/Seasonal";
 import { useCopy } from "@/i18n/copy";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   BookOpen,
@@ -66,13 +67,13 @@ export default function Footer() {
             <nav aria-label={copy("Footer navigation")} className={styles.navigation}>
               <p className={styles.label}>{copy("Explore")}</p>
               {copy(NAV_ITEMS).map((item, index) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className={index === 0 ? styles.home : undefined}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
             <div className={styles.contacts}>
@@ -106,7 +107,7 @@ export default function Footer() {
                 const Icon = ICONS[service.icon];
                 const duplicate = index >= copy(FOOTER_SERVICES).length;
                 return (
-                  <a
+                  <Link
                     key={`${service.icon}-${index}`}
                     href={service.href}
                     data-footer-bubble
@@ -119,7 +120,7 @@ export default function Footer() {
                       <Icon aria-hidden="true" strokeWidth={1.5} />
                       <span>{service.label}</span>
                     </span>
-                  </a>
+                  </Link>
                 );
               },
             )}
@@ -129,9 +130,9 @@ export default function Footer() {
           <div data-footer-bottom className={styles.bottom}>
             <nav aria-label={copy("Legal")} className={styles.legal}>
               {copy(LEGAL_LINKS).map((link) => (
-                <a key={link.label} href={link.href}>
+                <Link key={link.label} href={link.href}>
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
             <button type="button" data-footer-pause aria-pressed="false" className={styles.pause}>

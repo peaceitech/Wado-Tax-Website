@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import NavMark from "./NavMark";
 import useIsActive from "./use-is-active";
 import styles from "./SiteHeader.module.css";
@@ -15,7 +16,7 @@ const VARIANTS = {
 export default function NavLink({ item, variant = "bar" }) {
   const isActive = useIsActive();
   return (
-    <a
+    <Link
       href={item.href}
       aria-current={isActive(item.href) ? "page" : undefined}
       className={VARIANTS[variant]}
@@ -24,6 +25,6 @@ export default function NavLink({ item, variant = "bar" }) {
         {item.label}
       </span>
       {variant === "bar" ? <NavMark /> : null}
-    </a>
+    </Link>
   );
 }
